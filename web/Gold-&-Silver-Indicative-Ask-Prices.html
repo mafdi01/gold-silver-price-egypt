@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta name="author" content="Mafdi Bissada">
+
+    <!-- Core Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Primary SEO -->
+    <title>متوسط الأسعار الاسترشادية للبيع</title>
+    <meta name="description" content="Gold & Silver Indicative Ask Prices">
+    <meta name="keywords" content="Gold, Silver, BTC, Bullions, jewelry, Ask Prices">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Gold & Silver Indicative Ask Prices">
+    <meta property="og:description" content="متوسط الأسعار الاسترشادية لبيع الذهب والفضة">
+
+    <style>
+        /* CSS Variables for Dynamic Theming (Light & Dark Mode) */
+        :root {
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #555555;
+            --text-timestamp: #888888;
+            --border-color: #eaeaea;
+            --border-subtle: #f0f0f0;
+            --primary: #0070f3;
+            --primary-hover: #005bb5;
+            --disabled-bg: #cccccc;
+            --btn-text: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --text-timestamp: #777777;
+            --border-color: #333333;
+            --border-subtle: #2a2a2a;
+            --primary: #3291ff;
+            --primary-hover: #0070f3;
+            --disabled-bg: #444444;
+            --btn-text: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px var(--shadow);
+            transition: background 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border-subtle);
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .price-item {
+            margin: 12px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .value {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .timestamp {
+            font-size: 0.75rem;
+            color: var(--text-timestamp);
+            margin-top: 2px;
+        }
+
+        .placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            margin-top: 15px;
+        }
+
+        button.action-btn {
+            width: 100%;
+            padding: 11px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            background-color: var(--primary);
+            color: var(--btn-text);
+        }
+
+        button.action-btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        button.action-btn:disabled {
+            background-color: var(--disabled-bg);
+            cursor: not-allowed;
+        }
+
+        .status-info {
+            font-size: 0.75rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 10px;
+            min-height: 16px;
+        }
+
+        footer {
+            max-width: 480px;
+            width: 100%;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        footer ul {
+            padding-right: 20px;
+            margin: 0 0 10px 0;
+        }
+
+        footer li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">الوضع الداكن</button>
+    </div>
+
+    <main id="main-content" style="width: 100%; display: flex; justify-content: center;">
+        <div class="container">
+            <article style="text-align: center;">
+                <h1>متوسط الأسعار الاسترشادية للبيع</h1>
+            </article>
+
+            <!-- Gold Section -->
+            <div class="card">
+                <h2>أسعار الذهب</h2>
+                <div id="gold-app">
+                    <div class="placeholder">اضغط على الزر أدناه لجلب ونسخ أسعار الذهب.</div>
+                </div>
+                <div class="actions">
+                    <button id="gold-btn" class="action-btn" onclick="handleGoldUpdate()">تحديث ونسخ أسعار
+                        الذهب</button>
+                </div>
+                <div id="gold-status" class="status-info"></div>
+            </div>
+
+            <!-- Silver Section -->
+            <div class="card">
+                <h2>سعر الفضة</h2>
+                <div id="silver-app">
+                    <div class="placeholder">اضغط على الزر أدناه لجلب ونسخ سعر الفضة.</div>
+                </div>
+                <div class="actions">
+                    <button id="silver-btn" class="action-btn" onclick="handleSilverUpdate()">تحديث ونسخ سعر
+                        الفضة</button>
+                </div>
+                <div id="silver-status" class="status-info"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <ul id="disclaimer">
+            <li>هذه الصفحة تعرض أسعاراً استرشادية غير ملزمة وغرضها الاستعلام فقط.</li>
+            <li>جميع حقوق العلامات التجارية والبيانات الخاصة بشركة "بي تي سي (BTC)" محفوظة لأصحابها الأصليين.</li>
+            <li>هذه الصفحة تجلب البيانات أوتوماتيكياً من الموقع الرسمي لشركة بي تي سي، ولا تمثل الشركة رسمياً ولا تتحمل
+                أي مسؤولية قانونية عن فروق الأسعار أو أخطاء التحديث.</li>
+            <li>للحصول على الأسعار المعتمدة والشراء من منتجات الشركة، يُرجى زيارة موقعهم الرسمي أو التواصل عبر قنواتهم
+                المعتمدة.</li>
+            <li>في حال وجود أي استفسار أو مشكلة تقنية، يُرجى التواصل معي عبر البريد الإلكتروني أدناه.</li>
+        </ul>
+        <p id="contact" style="text-align: center;"><a href="mailto:mafdilife@gmail.com"
+                style="color: var(--primary); text-decoration: underline;">mafdilife@gmail.com</a>
+        </p>
+    </footer>
+
+    <script>
+        const GRAPHQL_ENDPOINT = 'https://magento-1205032-5154147.cloudwaysapps.com/graphql';
+
+        const CONFIG = {
+            ingot24k: { urlKey: '10g-ingot-al-masjid-annabawi', feePerGram: 84, weightGrams: 10 },
+            coin21k: { urlKey: '8g-coin-al-masjid-annabawi', feePerGram: 77, weightGrams: 8 },
+            silverBar: { urlKey: '1kg-cast-bar-btc-999', feePerGram: 4, weightGrams: 1000 }
+        };
+
+        // --- Dark Mode Handler ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeBtn = document.getElementById('theme-btn');
+            const currentTheme = html.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeBtn.innerText = 'الوضع الداكن';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.innerText = 'الوضع الفاتح';
+            }
+        }
+
+        // Load saved theme preference on start
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-btn').innerText = 'الوضع الفاتح';
+            }
+        })();
+
+        function calculateBaseGramPrice(totalPrice, feePerGram, weightGrams) {
+            return (totalPrice / weightGrams) - feePerGram;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'غير متوفر';
+            const date = new Date(dateString);
+            return isNaN(date) ? dateString : date.toLocaleString('ar-EG');
+        }
+
+        function startCooldown(buttonId, defaultText) {
+            const btn = document.getElementById(buttonId);
+            let secondsLeft = 60;
+            btn.disabled = true;
+            btn.innerText = `انتظر (${secondsLeft} ثانية) للتحديث مجدداً`;
+
+            const timer = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    btn.innerText = `انتظر (${secondsLeft} ثانية) للتحديث مجدداً`;
+                } else {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.innerText = defaultText;
+                }
+            }, 1000);
+        }
+
+        // Generic API Fetcher for GraphQL
+        async function fetchGraphQL(query) {
+            const response = await fetch(GRAPHQL_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query })
+            });
+            const json = await response.json();
+            if (json.errors) throw new Error('API GraphQL Error');
+            return json.data;
+        }
+
+        // --- Gold Logic ---
+        async function fetchGoldPrices() {
+            const query = `{
+                ingot24k: products(filter: {url_key: {eq: "${CONFIG.ingot24k.urlKey}"}}) {
+                  items { updated_at price_range { maximum_price { final_price { value } } } }
+                }
+                coin21k: products(filter: {url_key: {eq: "${CONFIG.coin21k.urlKey}"}}) {
+                  items { updated_at price_range { maximum_price { final_price { value } } } }
+                }
+            }`;
+
+            const data = await fetchGraphQL(query);
+            const ingotItem = data?.ingot24k?.items[0];
+            const coinItem = data?.coin21k?.items[0];
+
+            const ingotPrice = ingotItem?.price_range?.maximum_price?.final_price?.value;
+            const coinPrice = coinItem?.price_range?.maximum_price?.final_price?.value;
+
+            if (!ingotPrice || !coinPrice) throw new Error('Gold data missing');
+
+            const base24k = calculateBaseGramPrice(ingotPrice, CONFIG.ingot24k.feePerGram, CONFIG.ingot24k.weightGrams);
+            const base21k = calculateBaseGramPrice(coinPrice, CONFIG.coin21k.feePerGram, CONFIG.coin21k.weightGrams);
+            const base18k = Math.max(base24k * (18 / 24), base21k * (18 / 21));
+
+            return {
+                k24: Math.round(base24k),
+                k21: Math.round(base21k),
+                k18: Math.round(base18k),
+                updatedAt24k: ingotItem?.updated_at,
+                updatedAt21k: coinItem?.updated_at
+            };
+        }
+
+        async function handleGoldUpdate() {
+            const app = document.getElementById('gold-app');
+            const status = document.getElementById('gold-status');
+            const btn = document.getElementById('gold-btn');
+
+            btn.disabled = true;
+            btn.innerText = 'جاري الجلب...';
+            status.innerText = '';
+
+            try {
+                const prices = await fetchGoldPrices();
+                const now = new Date().toLocaleTimeString('ar-EG');
+
+                app.innerHTML = `
+                    <div class="price-item">
+                        <div class="label">عيار 24</div>
+                        <div class="value">${prices.k24} جنيه</div>
+                        <div class="timestamp">آخر تحديث للمنصة: ${formatDate(prices.updatedAt24k)}</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="label">عيار 21</div>
+                        <div class="value">${prices.k21} جنيه</div>
+                        <div class="timestamp">آخر تحديث للمنصة: ${formatDate(prices.updatedAt21k)}</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="label">عيار 18</div>
+                        <div class="value">${prices.k18} جنيه</div>
+                        <div class="timestamp">معيار محسوب</div>
+                    </div>
+                `;
+
+                const textToCopy = `${prices.k24}   + عيار٢٤ \n${prices.k21}   + عيار٢١ \n\n\n${prices.k18} + عيار ١٨🙏`;
+
+                await navigator.clipboard.writeText(textToCopy);
+                status.style.color = '#28a745';
+                status.innerText = `تم تحديث ونسخ أسعار الذهب بنجاح! آخر ضغطة في تمام الساعة ${now}`;
+
+                startCooldown('gold-btn', 'تحديث ونسخ أسعار الذهب');
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerText = 'تحديث ونسخ أسعار الذهب';
+                status.style.color = '#d9534f';
+                status.innerText = 'فشل في تحميل أسعار الذهب. يرجى المحاولة مرة أخرى.';
+            }
+        }
+
+        // --- Silver Logic ---
+        async function fetchSilverPrice() {
+            const query = `{
+                silverBar: products(filter: {url_key: {eq: "${CONFIG.silverBar.urlKey}"}}) {
+                  items { updated_at price_range { maximum_price { final_price { value } } } }
+                }
+            }`;
+
+            const data = await fetchGraphQL(query);
+            const item = data?.silverBar?.items[0];
+            const totalPrice = item?.price_range?.maximum_price?.final_price?.value;
+
+            if (!totalPrice) throw new Error('Silver data missing');
+
+            const basePerGram = calculateBaseGramPrice(totalPrice, CONFIG.silverBar.feePerGram, CONFIG.silverBar.weightGrams);
+
+            return {
+                pricePerGram: Math.round(basePerGram),
+                updatedAt: item?.updated_at
+            };
+        }
+
+        async function handleSilverUpdate() {
+            const app = document.getElementById('silver-app');
+            const status = document.getElementById('silver-status');
+            const btn = document.getElementById('silver-btn');
+
+            btn.disabled = true;
+            btn.innerText = 'جاري الجلب...';
+            status.innerText = '';
+
+            try {
+                const silver = await fetchSilverPrice();
+                const now = new Date().toLocaleTimeString('ar-EG');
+
+                app.innerHTML = `
+                    <div class="price-item">
+                        <div class="label">فضة 999</div>
+                        <div class="value">${silver.pricePerGram} جنيه</div>
+                        <div class="timestamp">آخر تحديث للمنصة: ${formatDate(silver.updatedAt)}</div>
+                    </div>
+                `;
+
+                const textToCopy = `الفضة ${silver.pricePerGram} +`;
+
+                await navigator.clipboard.writeText(textToCopy);
+                status.style.color = '#28a745';
+                status.innerText = `تم تحديث ونسخ سعر الفضة بنجاح! آخر ضغطة في تمام الساعة ${now}`;
+
+                startCooldown('silver-btn', 'تحديث ونسخ سعر الفضة');
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerText = 'تحديث ونسخ سعر الفضة';
+                status.style.color = '#d9534f';
+                status.innerText = 'فشل في تحميل سعر الفضة. يرجى المحاولة مرة أخرى.';
+            }
+        }
+    </script>
+</body>
+
+</html>
